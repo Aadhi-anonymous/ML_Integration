@@ -1,0 +1,22 @@
+services:
+  src:
+    build:
+      context: .
+      args:
+        - DEV=true
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/src
+    command: 
+      sh -c "python manage.py wait_for_db &&
+            python manage.py migrate &&
+            python manage.py runserver 0.0.0.0:8000"
+    environment:
+      - POSTGRES_DB_NAME=socialmedia_module
+      - POSTGRES_DB_HOST=sociofitt-tstdev.c3eaw04swcyl.ap-south-1.rds.amazonaws.com
+      - POSTGRES_DB_PORT=5432
+      - POSTGRES_DB_USERNAME=postgres
+      - POSTGRES_DB_PASSWORD=Fluentx-2025
+      - ADMIN_USER=lirajkhanna2002@gmail.com
+      - ADMIN_PASSWORD=liraj
